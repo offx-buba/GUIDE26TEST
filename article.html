@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Article - JOJ Dakar 2026</title>
+  <style>
+    /* ===== VARIABLES & RESET ===== */
+    :root {
+      --primary: #00853f;
+      --primary-dark: #006b32;
+      --secondary: #fdc52c;
+      --accent: #0081c8;
+      --dark: #1a2b3c;
+      --light: #ffffff;
+      --gray-light: #f8f9fa;
+      --gray: #6c757d;
+      --gray-dark: #495057;
+      
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+      --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.15);
+      
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      
+      --transition: all 0.2s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      line-height: 1.6;
+      color: var(--dark);
+      background-color: #f5f7fa;
+      min-height: 100vh;
+      padding: 2rem 0;
+    }
+
+    /* ===== CONTAINER PRINCIPAL ===== */
+    .article-container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+      background: var(--light);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    /* ===== EN-TÊTE ARTICLE ===== */
+    .article-header {
+      padding: 3rem 4rem 2rem;
+      background: linear-gradient(to right, #f8f9fa, #ffffff);
+      border-bottom: 1px solid #eaeaea;
+    }
+
+    .article-category {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      padding: 0.5rem 1.2rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 1.5rem;
+    }
+
+    .article-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      color: var(--gray);
+      font-size: 0.95rem;
+    }
+
+    .article-date {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--dark);
+      margin-bottom: 2rem;
+      max-width: 900px;
+    }
+
+    /* ===== CONTENU PRINCIPAL ===== */
+    .article-main {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 3rem;
+      padding: 3rem 4rem;
+    }
+
+    .article-content {
+      min-width: 0; /* Pour éviter les problèmes de largeur avec grid */
+    }
+
+    /* Image principale */
+    .article-image-container {
+      margin-bottom: 2.5rem;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--gray-light);
+    }
+
+    .article-image {
+      width: 100%;
+      height: 450px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .article-image-missing {
+      width: 100%;
+      height: 300px;
+      background: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gray);
+      font-size: 1.1rem;
+    }
+
+    /* Contenu texte */
+    .article-body {
+      font-size: 1.125rem;
+      line-height: 1.8;
+      color: var(--dark);
+    }
+
+    .article-body p {
+      margin-bottom: 1.8rem;
+    }
+
+    .article-body p:first-of-type {
+      font-size: 1.25rem;
+      line-height: 1.7;
+      color: var(--gray-dark);
+      font-weight: 500;
+      margin-bottom: 2.5rem;
+    }
+
+    /* ===== SIDEBAR ===== */
+    .article-sidebar {
+      padding-top: 0.5rem;
+    }
+
+    .sidebar-section {
+      margin-bottom: 2.5rem;
+    }
+
+    .sidebar-section h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--primary);
+    }
+
+    .related-articles {
+      list-style: none;
+    }
+
+    .related-articles li {
+      margin-bottom: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #eee;
+    }
+
+    .related-articles li:last-child {
+      margin-bottom: 0;
+      border-bottom: none;
+    }
+
+    .related-articles a {
+      color: var(--dark);
+      text-decoration: none;
+      font-size: 0.95rem;
+      line-height: 1.4;
+      transition: var(--transition);
+      display: block;
+    }
+
+    .related-articles a:hover {
+      color: var(--primary);
+      transform: translateX(3px);
+    }
+
+    /* ===== BOUTON RETOUR ===== */
+    .article-footer {
+      padding: 2rem 4rem;
+      border-top: 1px solid #eaeaea;
+      background: #f8f9fa;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--light);
+      color: var(--dark);
+      padding: 1rem 2rem;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      border: 1px solid #ddd;
+      transition: var(--transition);
+    }
+
+    .back-btn:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .back-btn::before {
+      content: '←';
+      font-size: 1.1rem;
+    }
+
+    /* ===== ÉTATS ===== */
+    .loading-state,
+    .error-state,
+    .no-article-state {
+      text-align: center;
+      padding: 6rem 2rem;
+      color: var(--gray);
+      font-size: 1.1rem;
+    }
+
+    .loading-state {
+      animation: pulse 1.5s infinite;
+    }
+
+    .error-state {
+      color: #d32f2f;
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+
+    .article-content {
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    /* ===== RESPONSIVE DESIGN ===== */
+    @media (max-width: 1200px) {
+      .article-container {
+        width: 95%;
+      }
+      
+      .article-main {
+        grid-template-columns: 1fr 250px;
+        gap: 2.5rem;
+        padding: 2.5rem 3rem;
+      }
+      
+      .article-header {
+        padding: 2.5rem 3rem 2rem;
+      }
+      
+      h1 {
+        font-size: 2.2rem;
+      }
+      
+      .article-image {
+        height: 400px;
+      }
+    }
+
+    @media (max-width: 992px) {
+      .article-main {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+      
+      .article-sidebar {
+        border-top: 1px solid #eaeaea;
+        padding-top: 2.5rem;
+      }
+      
+      .article-footer {
+        padding: 2rem 3rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 1rem 0;
+      }
+      
+      .article-container {
+        width: 100%;
+        border-radius: 0;
+      }
+      
+      .article-header {
+        padding: 2rem 1.5rem 1.5rem;
+      }
+      
+      .article-main {
+        padding: 2rem 1.5rem;
+        gap: 2rem;
+      }
+      
+      .article-footer {
+        padding: 2rem 1.5rem;
+      }
+      
+      h1 {
+        font-size: 1.8rem;
+        margin-bottom: 1.5rem;
+      }
+      
+      .article-image {
+        height: 300px;
+      }
+      
+      .article-body {
+        font-size: 1rem;
+        line-height: 1.7;
+      }
+      
+      .article-body p:first-of-type {
+        font-size: 1.1rem;
+      }
+      
+      .article-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 1.5rem;
+      }
+      
+      .article-image {
+        height: 220px;
+      }
+      
+      .back-btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    /* ===== ACCESSIBILITY ===== */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+      
+      .related-articles a:hover {
+        transform: none;
+      }
+      
+      .back-btn:hover {
+        transform: none;
+      }
+    }
+
+    /* ===== STYLES POUR LE CONTENU FORMATÉ ===== */
+    .article-body strong {
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .article-body em {
+      font-style: italic;
+      color: var(--gray-dark);
+    }
+
+    .article-body h2, 
+    .article-body h3, 
+    .article-body h4 {
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+      color: var(--dark);
+      font-weight: 600;
+    }
+
+    .article-body h2 {
+      font-size: 1.5rem;
+      border-bottom: 2px solid #eee;
+      padding-bottom: 0.5rem;
+    }
+
+    .article-body h3 {
+      font-size: 1.3rem;
+    }
+
+    .article-body ul, 
+    .article-body ol {
+      margin-left: 1.5rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .article-body li {
+      margin-bottom: 0.5rem;
+    }
+
+    .article-body blockquote {
+      border-left: 4px solid var(--primary);
+      padding-left: 1.5rem;
+      margin: 2rem 0;
+      color: var(--gray-dark);
+      font-style: italic;
+    }
+
+    /* ===== UTILS ===== */
+    .text-center {
+      text-align: center;
+    }
+
+    .mt-3 {
+      margin-top: 3rem;
+    }
+
+    .mb-3 {
+      margin-bottom: 3rem;
+    }
+  </style>
+</head>
+<body>
+
+<div class="article-container" id="articleContainer">
+  <div class="loading-state">
+    <p>Chargement de l'article...</p>
+  </div>
+</div>
+
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm";
+
+/* ===== CONFIG SUPABASE ===== */
+const supabase = createClient(
+  "https://vsnubijgvtcqcykukupd.supabase.co",
+  "sb_publishable_3HRg2cwbbdW6f4TDoLOymw_G5Ei6TOC"
+);
+
+/* ===== RECUPERER ID DANS L'URL ===== */
+const urlParams = new URLSearchParams(window.location.search);
+const articleId = urlParams.get("id");
+
+const container = document.getElementById("articleContainer");
+
+if (!articleId) {
+  container.innerHTML = `
+    <div class="no-article-state">
+      <p>Aucun article sélectionné.</p>
+      <div class="article-footer">
+        <a class="back-btn" href="news.html">Retour aux actualités</a>
+      </div>
+    </div>
+  `;
+} else {
+  async function loadArticle(id) {
+    container.innerHTML = '<div class="loading-state"><p>Chargement de l\'article...</p></div>';
+
+    const { data, error } = await supabase
+      .from("articles")
+      .select("id,titre,description,contenu,categorie,created_at,image_url")
+      .eq("id", id)
+      .single();
+
+    if (error) {
+      console.error("Erreur Supabase:", error);
+      container.innerHTML = `
+        <div class="error-state">
+          <p>Impossible de charger l'article. Veuillez réessayer.</p>
+          <div class="article-footer">
+            <a class="back-btn" href="news.html">Retour aux actualités</a>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    const dateText = data.created_at
+      ? new Date(data.created_at).toLocaleDateString("fr-FR", {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        })
+      : "Date inconnue";
+
+    // Gestion de l'image
+    let imageHtml;
+    if (data.image_url && data.image_url.trim() !== '') {
+      imageHtml = `
+        <div class="article-image-container">
+          <img class="article-image" 
+               src="${data.image_url}" 
+               alt="${data.titre}"
+               loading="lazy"
+               onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\\'article-image-missing\\'>Image non disponible</div>';">
+        </div>
+      `;
+    } else {
+      imageHtml = '<div class="article-image-missing">Image non disponible</div>';
+    }
+
+    // Formatage du contenu avec HTML sécurisé
+    let contentHtml = '';
+    if (data.contenu && data.contenu.trim() !== '') {
+      // Permettre les balises HTML de base pour la mise en forme
+      const allowedTags = ['p', 'br', 'strong', 'em', 'b', 'i', 'u', 'h2', 'h3', 'h4', 'ul', 'ol', 'li', 'blockquote'];
+      
+      // Fonction de nettoyage HTML basique
+      function sanitizeHTML(html) {
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        allowedTags.forEach(tag => {
+          const elements = doc.querySelectorAll(tag);
+          elements.forEach(el => {
+            // Garder seulement les balises autorisées
+            const cleanEl = document.createElement(tag);
+            cleanEl.innerHTML = el.innerHTML;
+            el.parentNode.replaceChild(cleanEl, el);
+          });
+        });
+        
+        // Supprimer toutes les autres balises
+        const div = document.createElement('div');
+        div.innerHTML = doc.body.innerHTML;
+        return div.innerHTML.replace(/<\/?[^>]+(>|$)/g, match => {
+          const tagName = match.replace(/<\/?|\>/g, '').split(' ')[0].toLowerCase();
+          return allowedTags.includes(tagName) ? match : '';
+        });
+      }
+      
+      contentHtml = sanitizeHTML(data.contenu);
+    } else if (data.description && data.description.trim() !== '') {
+      contentHtml = `<p>${data.description}</p>`;
+    } else {
+      contentHtml = '<p>Aucun contenu disponible pour cet article.</p>';
+    }
+
+    // Articles similaires (exemple statique)
+    const relatedArticlesHtml = `
+      <div class="sidebar-section">
+        <h3>Articles similaires</h3>
+        <ul class="related-articles">
+          <li><a href="news.html">Les préparatifs pour les JOJ 2026</a></li>
+          <li><a href="news.html">Interview des athlètes sénégalais</a></li>
+          <li><a href="news.html">Infrastructures sportives à Dakar</a></li>
+          <li><a href="news.html">Programme culturel des JOJ</a></li>
+          <li><a href="news.html">Billetterie et accès</a></li>
+        </ul>
+      </div>
+    `;
+
+    container.innerHTML = `
+      <div class="article-header">
+        <span class="article-category">${data.categorie || "Actualités"}</span>
+        <div class="article-meta">
+          <span class="article-date">📅 Publié le ${dateText}</span>
+        </div>
+        <h1>${data.titre}</h1>
+      </div>
+      
+      <div class="article-main">
+        <div class="article-content">
+          ${imageHtml}
+          <div class="article-body">
+            ${contentHtml}
+          </div>
+        </div>
+        
+        <div class="article-sidebar">
+          ${relatedArticlesHtml}
+          <div class="sidebar-section">
+            <h3>Partager</h3>
+            <p style="font-size: 0.95rem; color: var(--gray);">
+              Partagez cet article sur vos réseaux sociaux.
+            </p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="article-footer">
+        <a class="back-btn" href="news.html">Retour aux actualités</a>
+      </div>
+    `;
+  }
+
+  loadArticle(articleId);
+}
+</script>
+
+</body>
+</html>
